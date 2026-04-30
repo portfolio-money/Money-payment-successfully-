@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Confirmation</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #111;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,255,150,0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+    text-align: center;
+    color: #00ff99;
+}
+
+.section {
+    margin-top: 20px;
+}
+
+.label {
+    color: #aaa;
+}
+
+.value {
+    float: right;
+    color: #00ffcc;
+}
+
+.clear {
+    clear: both;
+}
+
+.status {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 165, 0, 0.15);
+    color: orange;
+    font-weight: bold;
+    text-align: center;
+}
+
+.success {
+    color: #00ff99;
+}
+
+.warning {
+    color: orange;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Payment Confirmation Notice</h1>
+
+<p><strong>Reference:</strong> SA-INV-0426</p>
+<p><strong>Date & Time:</strong> <span id="datetime"></span></p>
+
+<div class="section">
+<h3>Account Holder Information</h3>
+
+<p><span class="label">Name:</span> <span class="value">Mr A J Kruger</span></p><div class="clear"></div>
+<p><span class="label">Bank:</span> <span class="value">Capitec</span></p><div class="clear"></div>
+<p><span class="label">Account Number:</span> <span class="value">1824549545</span></p><div class="clear"></div>
+<p><span class="label">Branch Code:</span> <span class="value">470010</span></p><div class="clear"></div>
+
+</div>
+
+<div class="section">
+<h3>Portfolio Summary</h3>
+
+<p><span class="label">Profit:</span> <span class="value success">R30,000,000.00</span></p><div class="clear"></div>
+<p><span class="label">Withdrawal Fee:</span> <span class="value warning">R1,620.00</span></p><div class="clear"></div>
+
+</div>
+
+<div class="section">
+<p class="success">✔ A total amount of R30,000,000.00 has been initiated for transfer.</p>
+
+<div class="status">
+⚠ Transaction Status: ON HOLD
+</div>
+
+<p class="warning">
+To release the funds, an unlocking fee of <strong>R1,620.00</strong> is required within 24 hours.
+</p>
+
+</div>
+
+<div class="footer">
+This is a system-generated statement. Please keep it for your records.
+</div>
+
+</div>
+
+<script>
+function updateTime() {
+    const now = new Date();
+    const formatted = now.toLocaleString();
+    document.getElementById("datetime").innerText = formatted;
+}
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>
